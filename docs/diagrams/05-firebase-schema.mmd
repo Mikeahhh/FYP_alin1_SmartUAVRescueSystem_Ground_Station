@@ -1,0 +1,39 @@
+erDiagram
+    users ||--o{ QuickStartSessions : has
+    users ||--o{ booked_events : has
+    users ||--o{ rescue_requests : has
+    ground_station ||--o{ admin : has
+    ground_station ||--o{ user : has
+
+    users {
+        string uid PK
+    }
+    QuickStartSessions {
+        string sid PK
+        string startTime
+        string endTime
+        string status
+        dict points
+    }
+    booked_events {
+        string eid PK
+        string title
+        string date
+        string startTime
+        string endTime
+        list waypoints
+    }
+    rescue_requests {
+        int ts_ms PK
+        float latitude
+        float longitude
+        string status
+    }
+    admin {
+        string username PK
+        string password
+    }
+    user {
+        string username PK
+        string password
+    }

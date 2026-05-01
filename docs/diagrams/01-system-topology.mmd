@@ -1,0 +1,26 @@
+flowchart LR
+    subgraph User["End-user Tier"]
+        Phone["Mobile Application<br/>(alin1-mobile)"]
+    end
+    subgraph Cloud["Cloud Tier"]
+        FB[("Firebase Realtime Database<br/>users/* mission records")]
+    end
+    subgraph Operator["Operator Tier (this repository)"]
+        GS["Ground Station<br/>customtkinter + paho-mqtt"]
+    end
+    subgraph LAN["Local Area Network"]
+        Broker(["Mosquitto MQTT Broker<br/>192.168.31.146:1883"])
+    end
+    subgraph Aircraft["Aircraft Tier"]
+        Drone["Onboard NUC + PX4<br/>(alin1-drone)"]
+    end
+
+    Phone -- "mission write" --> FB
+    FB -- "polling / manual reload" --> GS
+    GS -- "publish: multi_waypoint, abort" --> Broker
+    Broker -- "subscribe: status" --> GS
+    Broker <--> Drone
+    GS -. "status write-back" .-> FB
+
+    classDef thisRepo fill:#dde7f0,stroke:#274472,stroke-width:2px,color:#1a1a1a
+    class GS thisRepo

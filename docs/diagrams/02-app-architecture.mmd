@@ -1,0 +1,29 @@
+flowchart TB
+    subgraph App["ground_station.py (single-file customtkinter application)"]
+        direction TB
+        Login["Login Window<br/>user / admin role selection"]
+        Login -->|user| Main["Main Window"]
+        Login -->|admin| Admin["Admin Panel<br/>manage GS users"]
+
+        subgraph Main["Main Window"]
+            direction LR
+            Left["Left Panel<br/>scrollable mission cards"]
+            Centre["Centre Panel<br/>tkintermapview map"]
+            Right["Right Panel<br/>MQTT / Drone / Firebase / SOS"]
+        end
+    end
+
+    subgraph IO["I/O Layer"]
+        direction LR
+        FBClient["firebase_admin<br/>db.reference()"]
+        MQTTClient["paho-mqtt<br/>background thread"]
+        SOS["sos_pattern.py<br/>spiral / grid generator"]
+    end
+
+    Main <--> FBClient
+    Main <--> MQTTClient
+    Right --> SOS
+    SOS --> MQTTClient
+
+    classDef io fill:#f4ecd8,stroke:#8b7355,stroke-width:1px,color:#1a1a1a
+    class FBClient,MQTTClient,SOS io

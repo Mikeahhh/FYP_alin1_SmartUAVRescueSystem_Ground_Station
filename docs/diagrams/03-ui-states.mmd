@@ -1,0 +1,17 @@
+stateDiagram-v2
+    [*] --> Login
+    Login --> Admin: role = admin
+    Login --> Main: role = user
+    Admin --> Login: logout
+    Main --> Login: logout
+
+    state Main {
+        [*] --> Idle
+        Idle --> CardSelected: click mission card
+        CardSelected --> Idle: click another card
+        Idle --> Dispatching: click "Dispatch"
+        Dispatching --> Idle: confirm or cancel
+        Idle --> SosFiring: click "Spiral" or "Grid"
+        SosFiring --> Idle: confirm or cancel
+        Idle --> Idle: incoming MQTT status
+    }

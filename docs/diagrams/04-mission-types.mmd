@@ -1,0 +1,15 @@
+flowchart LR
+    subgraph FB["Firebase RTDB · users/{uid}"]
+        QSS["QuickStartSessions/{sid}<br/>points: dict of waypoints"]
+        BE["booked_events/{eid}<br/>waypoints: ordered list"]
+        RR["rescue_requests/{ts_ms}<br/>latitude, longitude"]
+    end
+
+    QSS -- "session card<br/>multi-WP dispatch" --> Dispatch
+    BE -- "event card<br/>multi-WP dispatch with RTL" --> Dispatch
+    RR -- "rescue card<br/>spiral pattern around point" --> Dispatch
+
+    Dispatch["dispatch_mission()<br/>topic: alin1/mission/multi_waypoint"]
+
+    classDef fb fill:#f5f5f5,stroke:#666666,stroke-width:1px
+    class QSS,BE,RR fb

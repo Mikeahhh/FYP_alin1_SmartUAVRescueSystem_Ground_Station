@@ -1,0 +1,4 @@
+customtkinter
+tkintermapview
+firebase-admin
+paho-mqtt
